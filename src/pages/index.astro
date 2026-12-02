@@ -1,16 +1,165 @@
+
 ---
+import "../styles/global.css";
+
+const navigation = [
+  { label: "Home", href: "/", active: true },
+  { label: "About Me", href: "/about/" },
+  { label: "Skills", href: "/skills/" },
+  { label: "Projects", href: "/projects/" },
+  { label: "Beyond Coding", href: "/beyond-coding/" },
+  { label: "Contact", href: "/contact/" },
+];
+
+const interests = [
+  {
+    icon: "💻",
+    title: "Development",
+    description: "Building and designing web, software and mobile applications.",
+  },
+  {
+    icon: "🛡️",
+    title: "Cybersecurity",
+    description: "Exploring and learning about digital security and protecting systems.",
+  },
+  {
+    icon: "🚀",
+    title: "Learning",
+    description: "Growing through new challenges and technologies.",
+  },
+];
 ---
 
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Welcome to Youana's personal portfolio. Explore my interests in software development and cybersecurity."
+    />
+    <title>Youana B. | Portfolio</title>
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <header class="navbar">
+      <a href="/" class="logo">
+        Youana Beshay.
+        <span class="logo-icons">💻 🔒 🚀</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        {navigation.map((item) => (
+          <a
+            href={item.href}
+            class:list={["nav-link", { active: item.active }]}
+            aria-current={item.active ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-content">
+          <span class="hello-label">Hello! 👋</span>
+
+          <h1>I'm Youana.</h1>
+
+          <h2>
+            Computer Science Student &amp; Cybersecurity Enthusiast
+          </h2>
+
+          <p class="hero-description">
+            I enjoy building web and software applications, solving problems,
+            and continuously exploring new technologies.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="/projects/" class="button primary-button">
+              Explore My Work <span>→</span>
+            </a>
+
+            <a href="/contact/" class="button secondary-button">
+              <span>✉</span> Get in Touch
+            </a>
+          </div>
+
+          <div class="hero-tags">
+            <span>💻 Development</span>
+            <span class="tag-divider"></span>
+            <span>🔐 Cybersecurity</span>
+            <span class="tag-divider"></span>
+            <span>🚀 Growth</span>
+          </div>
+        </div>
+
+        <!-- Computer Science Illustration -->
+        <div class="hero-visual">
+          <div class="pink-shape"></div>
+
+          <div class="polaroid">
+            <img
+              src="/images/home-page-image.png"
+              alt="Illustration of a computer science student exploring software development and cybersecurity"
+              class="hero-image"
+            />
+
+            <p class="polaroid-caption">
+              Building. Learning. Securing. ✨
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Me Preview and Interests -->
+      <section class="intro-section">
+        <!-- Pinned About Me Note -->
+        <article class="about-note">
+          <span class="push-pin">📌</span>
+
+          <h2>A little about me <span>📌</span></h2>
+
+          <p>
+            I am a Computer Science student with experience in both IT support
+            and software development. Through my studies and practical
+            experience, I have developed skills in programming, web
+            development, hardware troubleshooting, and working with Windows
+            and Linux environments. I am eager to apply my skills and continue
+            in a professional IT environment.
+          </p>
+
+          <a href="/about/" class="note-link">
+            → Learn more about me
+          </a>
+        </article>
+
+        <!-- Interests -->
+        <div class="interests-section">
+          <h2 class="section-heading">
+            What I'm Into
+          </h2>
+
+          <div class="interest-grid">
+            {interests.map((interest) => (
+              <article class="interest-card">
+                <span class="interest-icon">
+                  {interest.icon}
+                </span>
+
+                <h3>{interest.title}</h3>
+
+                <p>{interest.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
 </html>
