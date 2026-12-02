@@ -3,27 +3,27 @@
 import "../styles/global.css";
 
 const navigation = [
-  { label: "Home", href: "/", active: true },
-  { label: "About Me", href: "/about/" },
-  { label: "Skills", href: "/skills/" },
-  { label: "Projects", href: "/projects/" },
-  { label: "Beyond Coding", href: "/beyond-coding/" },
-  { label: "Contact", href: "/contact/" },
+  { label: "Home", href: "#home" },
+  { label: "About Me", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Beyond Coding", href: "#beyond-coding" },
+  { label: "Contact", href: "#contact" },
 ];
 
 const interests = [
   {
-    icon: "💻",
+    icon: "/icons/code-laptop.png",
     title: "Development",
     description: "Building and designing web, software and mobile applications.",
   },
   {
-    icon: "🛡️",
+    icon: "/icons/cybersecurity-shield.png",
     title: "Cybersecurity",
     description: "Exploring and learning about digital security and protecting systems.",
   },
   {
-    icon: "🚀",
+    icon: "/icons/innovation.png",
     title: "Learning",
     description: "Growing through new challenges and technologies.",
   },
@@ -45,18 +45,19 @@ const interests = [
   <body>
     <!-- Navigation -->
     <header class="navbar">
-      <a href="/" class="logo">
+      <a href="#home" class="logo">
         Youana Beshay.
-        <span class="logo-icons">💻 🔒 🚀</span>
+
+        <span class="logo-icons">
+          <img src="/icons/code-laptop.png" alt="" />
+          <img src="/icons/cybersecurity-shield.png" alt="" />
+          <img src="/icons/innovation.png" alt="" />
+        </span>
       </a>
 
       <nav aria-label="Main navigation">
         {navigation.map((item) => (
-          <a
-            href={item.href}
-            class:list={["nav-link", { active: item.active }]}
-            aria-current={item.active ? "page" : undefined}
-          >
+          <a href={item.href} class="nav-link">
             {item.label}
           </a>
         ))}
@@ -64,39 +65,20 @@ const interests = [
     </header>
 
     <main>
-      <!-- Hero Section -->
-      <section class="hero">
+      <!-- Home / Hero Section -->
+      <section class="hero" id="home">
         <div class="hero-content">
           <span class="hello-label">Hello! 👋</span>
 
-          <h1>I'm Youana.</h1>
-
-          <h2>
-            Computer Science Student &amp; Cybersecurity Enthusiast
-          </h2>
+          <h1>
+            <span id="typing-name"></span>
+            <span class="typing-cursor">|</span>
+          </h1>
 
           <p class="hero-description">
             I enjoy building web and software applications, solving problems,
             and continuously exploring new technologies.
           </p>
-
-          <div class="hero-buttons">
-            <a href="/projects/" class="button primary-button">
-              Explore My Work <span>→</span>
-            </a>
-
-            <a href="/contact/" class="button secondary-button">
-              <span>✉</span> Get in Touch
-            </a>
-          </div>
-
-          <div class="hero-tags">
-            <span>💻 Development</span>
-            <span class="tag-divider"></span>
-            <span>🔐 Cybersecurity</span>
-            <span class="tag-divider"></span>
-            <span>🚀 Growth</span>
-          </div>
         </div>
 
         <!-- Computer Science Illustration -->
@@ -117,8 +99,10 @@ const interests = [
         </div>
       </section>
 
-      <!-- About Me Preview and Interests -->
-      <section class="intro-section">
+      <!-- About Me Section -->
+      <section class="intro-section" id="about">
+        <h2 class="about-section-title">About Me</h2>
+
         <!-- Pinned About Me Note -->
         <article class="about-note">
           <span class="push-pin">📌</span>
@@ -133,10 +117,6 @@ const interests = [
             and Linux environments. I am eager to apply my skills and continue
             in a professional IT environment.
           </p>
-
-          <a href="/about/" class="note-link">
-            → Learn more about me
-          </a>
         </article>
 
         <!-- Interests -->
@@ -149,7 +129,11 @@ const interests = [
             {interests.map((interest) => (
               <article class="interest-card">
                 <span class="interest-icon">
-                  {interest.icon}
+                  <img
+                    src={interest.icon}
+                    alt=""
+                    aria-hidden="true"
+                  />
                 </span>
 
                 <h3>{interest.title}</h3>
@@ -160,6 +144,88 @@ const interests = [
           </div>
         </div>
       </section>
+
+      <!-- Skills Section -->
+      <section id="skills">
+        <!-- Skills content will go here -->
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects">
+        <!-- Projects content will go here -->
+      </section>
+
+      <!-- Beyond Coding Section -->
+      <section id="beyond-coding">
+        <!-- Beyond Coding content will go here -->
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact">
+        <!-- Contact content will go here -->
+      </section>
     </main>
+
+    <!-- Interactive Animations -->
+    <script>
+      // Typing Animation
+      const typingElement = document.querySelector("#typing-name");
+
+      if (typingElement) {
+        const text = "I'm Youana.";
+        let index = 0;
+
+        const typeText = () => {
+          if (index < text.length) {
+            typingElement.textContent += text.charAt(index);
+            index++;
+
+            setTimeout(typeText, 130);
+          }
+        };
+
+        typeText();
+      }
+
+      // Interactive Polaroid Movement
+      const polaroid = document.querySelector<HTMLElement>(".polaroid");
+      const heroVisual = document.querySelector<HTMLElement>(".hero-visual");
+
+      if (polaroid && heroVisual) {
+        const prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        );
+
+        heroVisual.addEventListener("pointermove", (event) => {
+          if (prefersReducedMotion.matches) return;
+
+          const rect = polaroid.getBoundingClientRect();
+
+          const x = (event.clientX - rect.left) / rect.width;
+          const y = (event.clientY - rect.top) / rect.height;
+
+          const rotateY = (x - 0.5) * 18;
+          const rotateX = (0.5 - y) * 18;
+
+          polaroid.style.setProperty(
+            "--polaroid-rotate-x",
+            `${rotateX}deg`
+          );
+
+          polaroid.style.setProperty(
+            "--polaroid-rotate-y",
+            `${rotateY}deg`
+          );
+
+          polaroid.style.setProperty("--polaroid-lift", "-6px");
+        });
+
+        heroVisual.addEventListener("pointerleave", () => {
+          polaroid.style.setProperty("--polaroid-rotate-x", "0deg");
+          polaroid.style.setProperty("--polaroid-rotate-y", "0deg");
+          polaroid.style.setProperty("--polaroid-lift", "0px");
+        });
+      }
+    </script>
   </body>
 </html>

@@ -41,6 +41,9 @@ body {
 }
 
 .logo {
+  display: flex;
+  align-items: center;
+  flex: 1;
   color: var(--dark-burgundy);
   text-decoration: none;
   font-size: 25px;
@@ -49,10 +52,18 @@ body {
 }
 
 .logo-icons {
-  margin-left: 10px;
-  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex: 1;
+  margin-left: 25px;
 }
 
+.logo-icons img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
 .navbar nav {
   display: flex;
   align-items: center;
@@ -336,6 +347,13 @@ body {
   font-size: 38px;
 }
 
+/* Individual Interest Images */
+.interest-icon img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
 .interest-card h3 {
   color: var(--dark-burgundy);
   font-size: 18px;
@@ -417,4 +435,55 @@ body {
   .about-note {
     padding: 25px 20px;
   }
+}
+
+/* =========================================
+   INTERACTIVE POLAROID MOVEMENT
+   Home page only
+========================================= */
+
+.polaroid {
+  transform: perspective(1000px) rotateX(var(--polaroid-rotate-x, 0deg))
+    rotateY(var(--polaroid-rotate-y, 0deg)) rotate(3deg)
+    translateY(var(--polaroid-lift, 0px));
+
+  transition: transform 0.2s ease-out;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid {
+    transition: none;
+  }
+}
+
+/* Typing Animation */
+.typing-cursor {
+  display: inline-block;
+  color: var(--dusty-rose);
+  font-weight: 400;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* About Me Section Title */
+.about-section-title {
+  grid-column: 1 / -1;
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 4vw, 48px);
+  color: var(--dark-burgundy);
+  text-align: center;
+  margin: 0 0 -25px;
 }
