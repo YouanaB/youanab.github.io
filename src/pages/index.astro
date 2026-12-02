@@ -3,13 +3,14 @@
 import "../styles/global.css";
 
 const navigation = [
-  { label: "Home", href: "/" },
-  { label: "About Me", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Beyond Coding", href: "#beyond-coding" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", target: "home" },
+  { label: "About Me", target: "about" },
+  { label: "Skills", target: "skills" },
+  { label: "Projects", target: "projects" },
+  { label: "Beyond Coding", target: "beyond-coding" },
+  { label: "Contact", target: "contact" },
 ];
+
 const interests = [
   {
     icon: "/icons/code-laptop.png",
@@ -44,7 +45,7 @@ const interests = [
   <body>
     <!-- Navigation -->
     <header class="navbar">
-      <a href="#home" class="logo">
+      <a href="/" class="logo">
         Youana Beshay.
 
         <span class="logo-icons">
@@ -56,7 +57,11 @@ const interests = [
 
       <nav aria-label="Main navigation">
         {navigation.map((item) => (
-          <a href={item.href} class="nav-link">
+          <a
+            href="/"
+            class="nav-link"
+            data-target={item.target}
+          >
             {item.label}
           </a>
         ))}
@@ -167,6 +172,25 @@ const interests = [
 
     <!-- Interactive Animations -->
     <script>
+      // Navigation Without Changing the URL
+      const navigationLinks = document.querySelectorAll(".nav-link");
+
+      navigationLinks.forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+
+          const targetId = link.getAttribute("data-target");
+          const targetSection = targetId
+            ? document.getElementById(targetId)
+            : null;
+
+          targetSection?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        });
+      });
+
       // Typing Animation
       const typingElement = document.querySelector("#typing-name");
 
@@ -174,16 +198,20 @@ const interests = [
         const text = "I'm Youana.";
         let index = 0;
 
+        // Start with an empty heading
+        typingElement.textContent = "";
+
         const typeText = () => {
           if (index < text.length) {
-            typingElement.textContent += text.charAt(index);
+            typingElement.textContent = text.substring(0, index + 1);
             index++;
 
-            setTimeout(typeText, 130);
+            setTimeout(typeText, 150);
           }
         };
 
-        typeText();
+        // Wait before starting the animation
+        setTimeout(typeText, 300);
       }
 
       // Interactive Polaroid Movement
