@@ -28,6 +28,37 @@ const interests = [
     description: "Growing through new challenges and technologies.",
   },
 ];
+
+const skills = [
+  {
+    icon: "💻",
+    title: "Programming & Development",
+    skills: ["C#", "Java", "Kotlin", "Python", "JavaScript", "HTML", "CSS"],
+    color: "pink",
+    rotation: "-2deg",
+  },
+  {
+    icon: "⚙️",
+    title: "Frameworks & Tools",
+    skills: [".NET", "ASP.NET Core", "React", "Jetpack Compose", "Git", "GitHub"],
+    color: "beige",
+    rotation: "2deg",
+  },
+  {
+    icon: "🔐",
+    title: "IT & Cybersecurity",
+    skills: ["Windows", "Linux", "Networking", "Nmap", "AES", "RSA"],
+    color: "beige",
+    rotation: "-1deg",
+  },
+  {
+    icon: "✨",
+    title: "Professional Skills",
+    skills: ["Problem-solving", "Teamwork", "Communication", "Adaptability"],
+    color: "pink",
+    rotation: "1.5deg",
+  },
+];
 ---
 
 <!doctype html>
@@ -150,8 +181,36 @@ const interests = [
       </section>
 
       <!-- Skills Section -->
-      <section id="skills">
-        <!-- Skills content will go here -->
+      <section class="skills-section" id="skills">
+        <h2 class="skills-section-title">My Skills</h2>
+
+        <p class="skills-section-description">
+          A collection of technologies, tools, and abilities I've developed
+          throughout my learning journey.
+        </p>
+
+        <div class="skills-grid">
+          {skills.map((category) => (
+            <article
+              class={`skill-card ${category.color}`}
+              style={`--card-rotation: ${category.rotation}`}
+            >
+              <span class="skill-push-pin">📌</span>
+
+              <div class="skill-card-icon">
+                {category.icon}
+              </div>
+
+              <h3>{category.title}</h3>
+
+              <div class="skill-tags">
+                {category.skills.map((skill) => (
+                  <span class="skill-tag">{skill}</span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
       <!-- Projects Section -->
