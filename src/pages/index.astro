@@ -5,8 +5,8 @@ import "../styles/global.css";
 const navigation = [
   { label: "Home", target: "home" },
   { label: "About Me", target: "about" },
-  { label: "Skills", target: "skills" },
   { label: "Projects", target: "projects" },
+  { label: "Skills", target: "skills" },
   { label: "Beyond Coding", target: "beyond-coding" },
   { label: "Contact", target: "contact" },
 ];
@@ -26,6 +26,42 @@ const interests = [
     icon: "/icons/innovation.png",
     title: "Learning",
     description: "Growing through new challenges and technologies.",
+  },
+];
+
+const projects = [
+  {
+    icon: "🃏",
+    title: "Crazy Eights Game",
+    description:
+      "A C# console-based version of the classic Crazy Eights card game, built using object-oriented programming. It supports 2–4 players, including computer opponents, and features card matching, wild Eights, scoring, turn management, and save/load functionality.",
+    technologies: ["C#", ".NET 8", "Object-Oriented Programming"],
+    color: "pink",
+    rotation: "-2deg",
+    github: "https://github.com/YouanaB/CrazyEightsGame",
+    live: "",
+  },
+  {
+    icon: "🏰",
+    title: "My Disney World",
+    description:
+      "A Disney-inspired website developed as my Web 1 final project. It uses the Disney API to retrieve and display character information through an interactive interface, combining front-end development, API integration, and user interface design.",
+    technologies: ["HTML", "CSS", "JavaScript", "Disney API"],
+    color: "beige",
+    rotation: "2deg",
+    github: "https://github.com/YouanaB/Web-1-Final-Project-2025",
+    live: "https://youanab.github.io/Web-1-Final-Project-2025/",
+  },
+  {
+    icon: "🍽️",
+    title: "Meal Mate",
+    description:
+      "A cross-platform recipe management application built with Kotlin Multiplatform and Compose Multiplatform. Users can create, edit, and delete recipes, search by name or ingredient, filter by category, sort by cooking time, and save their favourite recipes.",
+    technologies: ["Kotlin", "Kotlin Multiplatform", "Compose Multiplatform"],
+    color: "beige",
+    rotation: "-1deg",
+    github: "https://github.com/YouanaB/App-Dev-II-Assignment-3",
+    live: "",
   },
 ];
 
@@ -180,6 +216,62 @@ const skills = [
         </div>
       </section>
 
+      <!-- Projects Section -->
+      <section class="skills-section" id="projects">
+        <h2 class="skills-section-title">My Projects</h2>
+
+        <p class="skills-section-description">
+          A selection of projects I've developed through coursework and
+          independent learning, showcasing my experience with different
+          technologies and programming concepts.
+        </p>
+
+        <div class="skills-grid">
+          {projects.map((project) => (
+            <article
+              class={`skill-card ${project.color}`}
+              style={`--card-rotation: ${project.rotation}`}
+            >
+              <span class="skill-push-pin">📌</span>
+
+              <div class="skill-card-icon">
+                {project.icon}
+              </div>
+
+              <h3>{project.title}</h3>
+
+              <p>{project.description}</p>
+
+              <div class="skill-tags">
+                {project.technologies.map((technology) => (
+                  <span class="skill-tag">{technology}</span>
+                ))}
+              </div>
+
+              <div class="project-links">
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub ↗
+                </a>
+
+                {project.live && (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Live Website ↗
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <!-- Skills Section -->
       <section class="skills-section" id="skills">
         <h2 class="skills-section-title">My Skills</h2>
@@ -211,11 +303,6 @@ const skills = [
             </article>
           ))}
         </div>
-      </section>
-
-      <!-- Projects Section -->
-      <section id="projects">
-        <!-- Projects content will go here -->
       </section>
 
       <!-- Beyond Coding Section -->

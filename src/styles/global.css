@@ -600,3 +600,98 @@ body {
     padding: 35px 7% 65px;
   }
 }
+
+/* =========================================
+   PROJECT LINKS
+========================================= */
+
+.project-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.project-links a {
+  color: var(--burgundy);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--dusty-rose);
+  padding-bottom: 3px;
+  transition: color 0.2s ease;
+}
+
+.project-links a:hover {
+  color: var(--dark-burgundy);
+}
+
+/* Center the third project card underneath the first two */
+#projects .skills-grid .skill-card:nth-child(3) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 22px);
+}
+
+/* =========================================
+   PROJECTS - ROSE AND MAUVE
+========================================= */
+
+#projects .skill-card:nth-child(1) {
+  background: #c98f9b;
+}
+
+#projects .skill-card:nth-child(2) {
+  background: #d9a6aa;
+}
+
+#projects .skill-card:nth-child(3) {
+  background: #b98291;
+}
+
+#projects .skill-card h3,
+#projects .skill-card p {
+  color: var(--dark-burgundy);
+}
+
+#projects .skill-card .skill-tag {
+  background: #f8e9e8;
+  color: var(--burgundy);
+  border: 1px solid rgba(84, 44, 58, 0.15);
+}
+
+/* Project links */
+#projects .project-links a {
+  color: var(--dark-burgundy);
+  border-bottom-color: var(--burgundy);
+}
+
+/* =========================================
+   SKILLS - SOFT DUSTY ROSE AND BLUSH
+========================================= */
+
+#skills .skill-card:nth-child(1) {
+  background: #ebcfd3;
+}
+
+#skills .skill-card:nth-child(2) {
+  background: #e5c2c6;
+}
+
+#skills .skill-card:nth-child(3) {
+  background: #f0d9d9;
+}
+
+#skills .skill-card:nth-child(4) {
+  background: #e8cbd0;
+}
+
+#skills .skill-card h3 {
+  color: var(--dark-burgundy);
+}
+
+#skills .skill-card .skill-tag {
+  background: #fff3f1;
+  color: var(--burgundy);
+  border: 1px solid rgba(84, 44, 58, 0.12);
+}
