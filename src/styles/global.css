@@ -816,3 +816,174 @@ body {
     gap: 22px;
   }
 }
+
+/* =========================================
+   BEYOND CODING SECTION
+========================================= */
+
+.beyond-section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 35px 5.5% 90px;
+  text-align: center;
+}
+
+.beyond-section .skills-section-title {
+  margin-bottom: 12px;
+}
+
+.beyond-section .skills-section-description {
+  max-width: 700px;
+  margin: 0 auto 45px;
+  line-height: 1.6;
+}
+
+.beyond-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.beyond-card {
+  padding: 30px 20px;
+  min-height: 230px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 5px 14px rgba(66, 28, 42, 0.09);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.skating-card {
+  background: #ebcfd3;
+}
+
+.family-card {
+  background: #e5c2c6;
+}
+
+.reading-card {
+  background: #f0d9d9;
+}
+
+.travel-card {
+  background: #e8cbd0;
+}
+
+.beyond-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 10px 20px rgba(66, 28, 42, 0.15);
+}
+
+.beyond-icon {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.beyond-card h3 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  color: var(--dark-burgundy);
+  margin: 0 0 12px;
+}
+
+.beyond-card p {
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 850px) {
+  .beyond-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .beyond-section {
+    padding: 35px 7% 65px;
+  }
+
+  .beyond-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* =========================================
+   CONTACT SECTION
+========================================= */
+
+.contact-section {
+  max-width: 1000px;
+  margin: auto;
+  padding: 50px 5.5% 90px;
+  text-align: center;
+}
+
+.contact-section .skills-section-title {
+  margin-bottom: 12px;
+}
+
+.contact-section .skills-section-description {
+  max-width: 650px;
+  margin: 0 auto 30px;
+  line-height: 1.6;
+}
+
+.contact-content {
+  background: #f1dedd;
+  padding: 35px 25px;
+  border-radius: 14px;
+  box-shadow: 0 5px 14px rgba(66, 28, 42, 0.09);
+}
+
+.contact-content p {
+  color: var(--text);
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.contact-link {
+  display: inline-block;
+  padding: 12px 22px;
+  background: var(--dark-burgundy);
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  font-size: 14px;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.contact-link:hover {
+  background: var(--dusty-rose);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 550px) {
+  .contact-section {
+    padding: 35px 7% 65px;
+  }
+
+  .contact-links {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact-link {
+    width: 100%;
+    max-width: 250px;
+  }
+}
