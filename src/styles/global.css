@@ -695,3 +695,124 @@ body {
   color: var(--burgundy);
   border: 1px solid rgba(84, 44, 58, 0.12);
 }
+
+/* =========================================
+   FEATURED PROJECTS - COMPACT SHOWCASE
+========================================= */
+
+.projects-section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 35px 5.5% 90px;
+}
+
+.projects-section .skills-section-title {
+  text-align: left;
+  margin-bottom: 28px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  overflow: hidden;
+  background: #fffaf8;
+  border: 1px solid #ead5d5;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(66, 28, 42, 0.09);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 9px 18px rgba(66, 28, 42, 0.15);
+}
+
+.project-image-link {
+  display: block;
+  overflow: hidden;
+  background: #f1dedd;
+  aspect-ratio: 16 / 9;
+}
+
+.project-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover .project-image {
+  transform: scale(1.04);
+}
+
+.project-card-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+.project-card-text {
+  min-width: 0;
+}
+
+.project-card-text h3 {
+  margin: 0 0 5px;
+  color: var(--dark-burgundy);
+  font-family: Georgia, serif;
+  font-size: 17px;
+}
+
+.project-card-text p {
+  margin: 0;
+  color: #765460;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.project-external-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 29px;
+  height: 29px;
+  color: var(--dusty-rose);
+  font-size: 23px;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 50%;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.project-external-link:hover {
+  background: var(--blush);
+  color: var(--dark-burgundy);
+}
+
+@media (max-width: 850px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .projects-section {
+    padding: 35px 7% 65px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
