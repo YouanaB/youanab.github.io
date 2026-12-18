@@ -32,25 +32,31 @@ const interests = [
 const projects = [
   {
     title: "Crazy Eights Game",
-    category: "C# · Console Game",
+    category: "C# · .NET 8 · Console Application",
+    description:
+      "A console-based version of the classic Crazy Eights card game. I implemented card management, game rules, player turns, optional computer opponents, scoring, and save/load functionality.",
     image: "/images/crazy_eights_project.png",
-    imageAlt: "Crazy Eights console card game",
+    imageAlt: "Screenshot of the Crazy Eights console game",
     github: "https://github.com/YouanaB/CrazyEightsGame",
     live: "",
   },
   {
     title: "My Disney World",
-    category: "HTML · Web Development",
+    category: "HTML · CSS · JavaScript · API",
+    description:
+      "An interactive Disney-themed website that retrieves character information using the Disney Characters API. I worked on the website's interface, API integration, and organization of its features.",
     image: "/images/my_disney_world_project.png",
-    imageAlt: "My Disney World website",
+    imageAlt: "Screenshot of the My Disney World website",
     github: "https://github.com/YouanaB/Web-1-Final-Project-2025",
     live: "https://youanab.github.io/Web-1-Final-Project-2025/",
   },
   {
     title: "Meal Mate",
-    category: "Kotlin · Mobile App",
+    category: "Kotlin · Compose Multiplatform",
+    description:
+      "A multiplatform recipe management application. I developed features for creating, editing, viewing, searching, filtering, sorting, and favouriting recipes using Compose Multiplatform.",
     image: "/images/meal_mate_project.png",
-    imageAlt: "Meal Mate recipe mobile application",
+    imageAlt: "Screenshot of the Meal Mate recipe application",
     github: "https://github.com/YouanaB/App-Dev-II-Assignment-3",
     live: "",
   },
@@ -214,36 +220,49 @@ const skills = [
         <div class="projects-grid">
           {projects.map((project) => (
             <article class="project-card">
-              <a
-                class="project-image-link"
-                href={project.live || project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`View ${project.title}`}
-              >
+              <div class="project-image-link">
                 <img
                   class="project-image"
                   src={project.image}
                   alt={project.imageAlt}
                   loading="lazy"
                 />
-              </a>
+              </div>
 
               <div class="project-card-info">
                 <div class="project-card-text">
                   <h3>{project.title}</h3>
-                  <p>{project.category}</p>
+
+                  <p class="project-category">
+                    {project.category}
+                  </p>
+
+                  <p class="project-description">
+                    {project.description}
+                  </p>
                 </div>
 
-                <a
-                  class="project-external-link"
-                  href={project.live || project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open ${project.title}`}
-                >
-                  ↗
-                </a>
+                <div class="project-buttons">
+                  {project.live && (
+                    <a
+                      class="project-button"
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Live Site ↗
+                    </a>
+                  )}
+
+                  <a
+                    class="project-button secondary"
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Code ↗
+                  </a>
+                </div>
               </div>
             </article>
           ))}
@@ -334,7 +353,7 @@ const skills = [
 
       <!-- Contact Section -->
       <section class="contact-section" id="contact">
-        <h2 class="skills-section-title">Let's Connect 🤗</h2>
+        <h2 class="skills-section-title">Let's Connect ♡</h2>
 
         <p class="skills-section-description">
           Have a question, an opportunity, or just want to connect?
@@ -355,7 +374,7 @@ const skills = [
             </a>
 
             <a
-              href="www.linkedin.com/in/youana-beshay-4a04a1357"
+              href="https://www.linkedin.com/in/youana-beshay-4a04a1357"
               class="contact-link"
               target="_blank"
               rel="noopener noreferrer"
