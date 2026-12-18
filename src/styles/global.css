@@ -1012,14 +1012,14 @@ body {
   margin-bottom: 8px;
 }
 
-.project-category {
+.project-card-text .project-category {
   margin-bottom: 12px;
   color: var(--dusty-rose);
   font-size: 12px;
   font-weight: 600;
 }
 
-.project-description {
+.project-card-text .project-description {
   color: var(--text);
   font-size: 13px;
   line-height: 1.7;
@@ -1085,4 +1085,8 @@ section {
     flex-wrap: wrap;
     justify-content: center;
   }
+}
+
+.volunteering-card {
+  grid-column: 1 / -1;
 }
